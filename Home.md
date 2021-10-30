@@ -24,20 +24,61 @@ This wiki explains how other modders can add smoke fx to their own assets. I rec
 </modExtensions>
 ```
 
-This is a minimal example of how to add some custom offsets. 
+This is a minimal example of how to add some custom offsets. The following nodes are available for additional behavior:
 
 * **offsetType**: Controls the offsets list behavior, as defined:
   * _Normal_: _(default)_ The list of offsets is treated literally, and the adjust gizmo just cycles through them.
   * _Four_: Only one offset should be defined. This offset is applied in the four cardinal directions.
   * _Eight_: Only one offset should be defined. This offset is applied in all 8 directions (cardinal and corners).
+
 * **offsets**: The instructions for _offsetType_ to use. By default, if no custom behavior is defined, the two standard offsets given are _(0, 0, 0.2)_ and _(0, 0, -0.2)_.
+
 * **mirror**: Controls mirroring behavior:
   * _Normal_: _(default)_ Allow the mod to automatically determine if this building should have a mirroring gizmo.
   * _True_: Force-enable mirroring gizmo, even if the building would not normally have this.
   * _False_: Force-disable mirroring gizmo, even if the building would normally not have this.
+
 * **ignore**: Used for general override:
   * _Normal_: _(default)_ Standard offsets will be applied if all conditions are met.
   * _False_: Completely exclude this building from this mod.
 
-# Full example
+* Examples
 ...
+
+# Full example
+This shows a full XML definition and how _MayRequire_ can be used for in-line patching.
+```
+<ThingDef ParentName="CeilingLightBase">
+	<defName>Owl_CeilingLight</defName>
+	<label>ceiling light</label>
+	<description>An electrical standing lamp that lights an area. People need light to move and work at full speed.</description>
+	<graphicData>
+		<texPath>Things/Building/Furniture/CeilingLight</texPath>
+		<color>(1,1,1,0.35)</color>
+		<shaderType>Transparent</shaderType>
+	</graphicData>
+	<comps>
+		<li MayRequire="oskarpotocki.vanillafactionsexpanded.core" Class="VanillaFurnitureExpanded.CompProperties_RandomBuildingGraphic">
+			<randomGraphics>
+				<li>Things/Building/Furniture/CeilingLight</li>
+				<li>Things/Building/Furniture/Techist_CeilingLight</li>
+				<li>Things/Building/Furniture/Square_CeilingLight</li>
+			</randomGraphics>
+		</li>
+		<li Class="CompProperties_Glower">
+			<glowRadius>12</glowRadius>
+			<glowColor>(217,217,208,0)</glowColor>
+		</li>
+	</comps>
+	<modExtensions Inherit="False">
+		<li Class="CeilingUtilities.CeilingFixture" />
+		<li MayRequire="owlchemist.perspectivebuildings" Class="Perspective.Offsetter">
+			<mirror>False</mirror>
+			<offsetType>Eight</offsetType>
+			<offsets>
+				<li>(0.5, 0, 0.5)</li>
+			</offsets>
+		</li>
+	</modExtensions>
+</ThingDef>
+```
