@@ -40,7 +40,7 @@ This is a minimal example of how to add some custom offsets. The following nodes
 
 * **ignore**: Used for general override:
   * _Normal_: _(default)_ Standard offsets will be applied if all conditions are met.
-  * _False_: Completely exclude this building from this mod.
+  * _False_: Completely exclude this building from this mod. However, this value will automatically be defaulted to if the extension is entirely empty, [for example](#examples).
 
 # Examples
 This is a shortcut to just completely exempt this def from the mod.
