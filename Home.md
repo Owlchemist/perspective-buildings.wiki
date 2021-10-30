@@ -42,8 +42,36 @@ This is a minimal example of how to add some custom offsets. The following nodes
   * _Normal_: _(default)_ Standard offsets will be applied if all conditions are met.
   * _False_: Completely exclude this building from this mod.
 
-* Examples
-...
+# Examples
+This is a shortcut to just completely exempt this def from the mod.
+```
+<modExtensions>
+	<li MayRequire="owlchemist.perspectivebuildings" Class="Perspective.Offsetter" />
+</modExtensions>
+```
+
+This could be used to remove the mirror gizmo in case it's showing up when you don't want it to, like example on perfectly symmetrical graphics.
+```
+<modExtensions>
+	<li MayRequire="owlchemist.perspectivebuildings" Class="Perspective.Offsetter">
+		<mirror>False</mirror>
+	</li>
+</modExtensions>
+```
+
+This is similar to the _standard offset_, except it allows all 4 directions. It also has a unique offset of -0.05 on the y axis. This was used for chairs, in order to allow the chair to tuck underneath tables.
+```
+<modExtensions>
+	<li MayRequire="owlchemist.perspectivebuildings" Class="Perspective.Offsetter">
+		<offsetType>Four</offsetType>
+		<offsets>
+			<li>(0.2, -0.05, 0.2)</li>
+		</offsets>
+	</li>
+</modExtensions>
+```
+
+
 
 # Full example
 This shows a full XML definition and how _MayRequire_ can be used for in-line patching.
