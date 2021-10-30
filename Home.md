@@ -26,10 +26,18 @@ This wiki explains how other modders can add smoke fx to their own assets. I rec
 
 This is a minimal example of how to add some custom offsets. 
 
-* **offsetType**:
-* **offsets**:
-* **mirror**:
-* **ignore**:
+* **offsetType**: Controls the offsets list behavior, as defined:
+  * _Normal_: _(default)_ The list of offsets is treated literally, and the adjust gizmo just cycles through them.
+  * _Four_: Only one offset should be defined. This offset is applied in the four cardinal directions.
+  * _Eight_: Only one offset should be defined. This offset is applied in all 8 directions (cardinal and corners).
+* **offsets**: The instructions for _offsetType_ to use. By default, if no custom behavior is defined, the two standard offsets given are _(0, 0, 0.2)_ and _(0, 0, -0.2)_.
+* **mirror**: Controls mirroring behavior:
+  * _Normal_: _(default)_ Allow the mod to automatically determine if this building should have a mirroring gizmo.
+  * _True_: Force-enable mirroring gizmo, even if the building would not normally have this.
+  * _False_: Force-disable mirroring gizmo, even if the building would normally not have this.
+* **ignore**: Used for general override:
+  * _Normal_: _(default)_ Standard offsets will be applied if all conditions are met.
+  * _False_: Completely exclude this building from this mod.
 
 # Full example
 ...
