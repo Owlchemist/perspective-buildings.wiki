@@ -11,7 +11,7 @@ It may also allow mirroring if either are true:
 * The building is rotatable and _mirror_ is set to true
 
 # Guide to custom behavior
-This wiki explains how other modders can add smoke fx to their own assets. I recommend using [_MayRequire_](#full-example) directly within the definition itself, as this in-line patching is easiest to do, and more lightweight to load.
+This wiki explains how other modders can add offsets to their own assets. I recommend using [_MayRequire_](#full-example) directly within the definition itself, as this in-line patching is easiest to do, and more lightweight to load.
 
 ```xml
 <modExtensions>
