@@ -27,7 +27,7 @@ This wiki explains how other modders can add offsets to their own assets. I reco
 This is a minimal example of how to add some custom offsets. The following nodes are available for additional behavior:
 
 * **offsetType**: Controls the offsets list behavior, as defined:
-  * _Normal_: _(default)_ The list of offsets is treated literally, and the adjust gizmo just cycles through them.
+  * _Normal_: _(default)_ The list of offsets is treated literally, and the _Adjust_ gizmo just cycles through them.
   * _Four_: Only one offset should be defined. This offset is applied in the four cardinal directions.
   * _Eight_: Only one offset should be defined. This offset is applied in all 8 directions (cardinal and corners).
 
