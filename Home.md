@@ -13,7 +13,7 @@ It may also allow mirroring if either are true:
 # Guide to custom behavior
 This wiki explains how other modders can add smoke fx to their own assets. I recommend using [_MayRequire_](#full-example) directly within the definition itself, as this in-line patching is easiest to do, and more lightweight to load.
 
-```
+```xml
 <modExtensions>
 	<li MayRequire="owlchemist.perspectivebuildings" Class="Perspective.Offsetter">
 		<offsets>
@@ -44,14 +44,14 @@ This is a minimal example of how to add some custom offsets. The following nodes
 
 # Examples
 This is a shortcut to just completely exempt this def from the mod.
-```
+```xml
 <modExtensions>
 	<li MayRequire="owlchemist.perspectivebuildings" Class="Perspective.Offsetter" />
 </modExtensions>
 ```
 
 This could be used to remove the mirror gizmo in case it's showing up when you don't want it to, like example on perfectly symmetrical graphics.
-```
+```xml
 <modExtensions>
 	<li MayRequire="owlchemist.perspectivebuildings" Class="Perspective.Offsetter">
 		<mirror>False</mirror>
@@ -60,7 +60,7 @@ This could be used to remove the mirror gizmo in case it's showing up when you d
 ```
 
 This is similar to the _standard offset_, except it allows all 4 directions. It also has a unique offset of -0.05 on the y axis. This was used for chairs, in order to allow the chair to tuck underneath tables.
-```
+```xml
 <modExtensions>
 	<li MayRequire="owlchemist.perspectivebuildings" Class="Perspective.Offsetter">
 		<offsetType>Four</offsetType>
@@ -75,7 +75,7 @@ This is similar to the _standard offset_, except it allows all 4 directions. It 
 
 # Full example
 This shows a full XML definition and how _MayRequire_ can be used for in-line patching.
-```
+```xml
 <ThingDef ParentName="CeilingLightBase">
 	<defName>Owl_CeilingLight</defName>
 	<label>ceiling light</label>
