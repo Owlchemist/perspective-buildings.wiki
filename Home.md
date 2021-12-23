@@ -36,7 +36,7 @@ This is a minimal example of how to add some custom offsets. The following nodes
 * **mirror**: Controls mirroring behavior:
   * _Normal_: _(default)_ Allow the mod to automatically determine if this building should have a mirroring gizmo.
   * _True_: Force-enable mirroring gizmo, even if the building would not normally have this.
-  * _False_: Force-disable mirroring gizmo, even if the building would normally not have this.
+  * _False_: Force-disable mirroring gizmo, even if the building would normally have this.
 
 * **ignore**: Used for general override:
   * _Normal_: _(default)_ Standard offsets will be applied if all conditions are met.
